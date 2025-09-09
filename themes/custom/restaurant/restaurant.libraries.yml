@@ -1,0 +1,15 @@
+global-styling:
+  css:
+    theme:
+      https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css: {}
+      css/bootstrap.min.css: {}
+      css/style.css: {}
+      css/responsive.css: {}
+      css/jquery.mCustomScrollbar.min.css: {}
+
+  js:
+    js/jquery.min.js: {}                # (ne pas dupliquer)
+    js/bootstrap.bundle.min.js: {}      # (inclut Popper.js)
+    js/plugin.js: {}
+    js/jquery.mCustomScrollbar.concat.min.js: {}
+    js/custom.js: {}

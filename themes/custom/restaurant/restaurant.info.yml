@@ -1,0 +1,14 @@
+name: Restaurant
+type: theme
+description: 'A cuddly theme that offers extra fluffiness.'
+core_version_requirement: '>=9.2'
+libraries:
+  - restaurant/global-styling
+base theme: claro
+regions:
+  header: 'Header'
+  content: 'Content'
+  sidebar_first: 'Sidebar first'
+  footer: 'Footer'
+screenshot: images/restaurant.png
+logo: images/logo.png

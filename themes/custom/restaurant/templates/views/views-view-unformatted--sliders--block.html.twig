@@ -1,0 +1,38 @@
+<div class="banner_section layout_padding">
+  <div class="container">
+    <div id="banner_slider" class="carousel slide" data-ride="carousel">
+      <div class="carousel-inner">
+        {% for row in rows %}
+          {%
+            set row_classes = [
+              default_row_class ? 'views-row',
+              loop.first ? 'carousel-item active' : 'carousel-item'
+            ]
+          %}
+          <div{{ row.attributes.addClass(row_classes) }}>
+            <div class="row">
+              <div class="col-md-12">
+                              <div class="banner_taital_main">
+<h1 class="banner_taital">{{(row.content['#row']._entity.field_titre.value|striptags('<br>'))}}</h1>
+
+                                 <p class="banner_text">{{(row.content['#row']._entity.field_sous_titre.value)}}</p>
+                                 <div class="btn_main">
+                                    <div class="about_bt active"><a href="#">{{(row.content['#row']._entity.field_about_us.value[0]['title'])}}</a></div>
+                                    <div class="callnow_bt"><a href="#">{{(row.content['#row']._entity.field_call_now.value[0]['title'])}}</a></div>
+                                 </div>
+                              </div>
+                           </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <a class="carousel-control-prev" href="#banner_slider" role="button" data-slide="prev">
+        <i class="fa fa-arrow-left"></i>
+      </a>
+      <a class="carousel-control-next" href="#banner_slider" role="button" data-slide="next">
+        <i class="fa fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</div>

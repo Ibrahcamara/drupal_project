@@ -1,0 +1,94 @@
+{#
+/**
+ * @file
+ * Default theme implementation for views to display rows in a responsive grid.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapping element.
+ * - title: The title of this group of rows.
+ * - view: The view object.
+ * - rows: The rows contained in this view.
+ * - options: The view plugin style options.
+ *   - alignment: a string set to either 'horizontal' or 'vertical'.
+ *   - columns: A number representing the max number of columns.
+ *   - cell_min_width: A number representing the minimum width of the grid cell.
+ *   - grid_gutter: A number representing the space between the grid cells.
+ * - items: A list of grid items.
+ *   - attributes: HTML attributes for each row or column.
+ *   - content: A list of columns or rows. Each row or column contains:
+ *     - attributes: HTML attributes for each row or column.
+ *     - content: The row or column contents.
+ *
+ * @see template_preprocess_views_view_grid_responsive()
+ *
+ * @ingroup themeable
+ */
+#}
+
+{{ attach_library('views/views.responsive-grid') }}
+
+{%
+  set classes = [
+    'views-view-responsive-grid',
+    'row',
+    'views-view-responsive-grid--' ~ options.alignment,
+  ]
+%}
+
+{% set responsive_grid_styles = [
+    '--views-responsive-grid--column-count:' ~ options.columns ~ ';',
+    '--views-responsive-grid--cell-min-width:' ~ options.cell_min_width ~ 'px;',
+    '--views-responsive-grid--layout-gap:' ~ options.grid_gutter ~ 'px;',
+  ]
+%}
+
+{% if title %}
+  <h3>{{ title }}</h3>
+{% endif %}
+<div class="coffee_section layout_padding">
+      <div class="coffee_section_2">
+        <div id="main_slider" class="carousel slide" data-ride="carousel">
+              <div class="carousel-inner">
+
+           
+                        
+                    
+            <div{{ attributes.addClass(classes).setAttribute('style', responsive_grid_styles|join()) }}>
+               
+                      {% for item in items %}
+                        {% set item_classes = [
+                                    default_item_class ? 'views-row',
+                                    loop.first ? 'carousel-item active' : 'carousel-item'
+                                  ]
+                          %}
+<div class="container-fluid">
+
+                          {% set image_entity = item.content['#row']._entity.field_image %}
+                          {% set uri_image = file_url(image_entity.entity.uri.value) %} 
+                          <div class="col-lg-12">        
+                              <div class="coffee_img"><img src="{{uri_image}}"></div>
+                              <div class="coffee_box">
+                                  <h3 class="types_text">{{(item.content['#row']._entity.field_titre.value)}}</h3>
+                                  <p class="looking_text">{{(item.content['#row']._entity.field_sous_titre.value)}}</p>
+                                  <div class="read_bt">
+                                    <a href="#">{{(item.content['#row']._entity.field_read_more.value[0]['title'])}}</a>
+                                  </div>
+                              </div>      
+                          </div>
+</div>
+
+                    {% endfor %}
+                  
+              
+          </div>
+          
+          <a class="carousel-control-prev" href="#main_slider" role="button" data-slide="prev">
+              <i class="fa fa-arrow-left"></i>
+          </a>
+          <a class="carousel-control-next" href="#main_slider" role="button" data-slide="next">
+               <i class="fa fa-arrow-right"></i>
+          </a>
+        </div>
+    </div>
+</div>
+

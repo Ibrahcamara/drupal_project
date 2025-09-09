@@ -1,0 +1,66 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ *
+ * @ingroup themeable
+ */
+#}
+{% if title %}
+  <h3>{{ title }}</h3>
+{% endif %}
+<div class="coffee_section layout_padding">
+ <div class="coffee_section_2">
+            <div id="main_slider" class="carousel slide" data-ride="carousel">
+               <div class="carousel-inner">
+               <div class="container-fluid">
+{% for row in rows %}
+
+ {% set row_classes = [
+              default_row_class ? 'views-row',
+              loop.first ? 'carousel-item active' : 'carousel-item'
+            ]
+          %}
+  {% set image_entity = row.content['#row']._entity.field_image %}
+   {% set uri_image = file_url(image_entity.entity.uri.value) %} 
+   {# {{  dump(row.content['#row']._entity.field_image.value)}} #}
+
+     <div{{ row.attributes.addClass(row_classes) }}>
+                  
+                    <div class="row">
+                           <div class="col-lg-3 col-md-6">
+                              <div class="coffee_img"><img src="{{uri_image}}"></div>
+                              <div class="coffee_box">
+                                 <h3 class="types_text">{{(row.content['#row']._entity.field_titre.value)}}</h3>
+                                 <p class="looking_text">{{(row.content['#row']._entity.field_sous_titre.value)}}</p>
+                                 <div class="read_bt"><a href="#">{{(row.content['#row']._entity.field_read_more.value[0]['title'])}}</a></div>
+                              </div>
+                           </div>
+                           
+                     </div>
+      </div>
+{% endfor %}
+
+</div>
+ 
+</div>
+<a class="carousel-control-prev" href="#main_slider" role="button" data-slide="prev">
+               <i class="fa fa-arrow-left"></i>
+               </a>
+               <a class="carousel-control-next" href="#main_slider" role="button" data-slide="next">
+               <i class="fa fa-arrow-right"></i>
+               </a>
+</div>
+</div>
+</div>

@@ -1,0 +1,56 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ *
+ * @ingroup themeable
+ */
+#}
+{% if title %}
+  <h3>{{ tile }}</h3>
+{% endif %}t
+{# <div class="blog_section_2">
+               <div class="row"> #}
+               <div class="blog_section layout_padding">
+         <div class="container">
+            <div class="blog_section_2">
+               <div class="row">
+{% for row in rows %}
+  {# {%
+    set row_classes = [
+      default_row_class ? 'views-row',
+    ]
+  %}  #}
+   {# {{  dump(row.content['#row']._entity)}}  #}
+    {% set image_entity = row.content['#row']._entity.field_image_blog %}
+   {% set uri_image = file_url(image_entity.entity.uri.value) %} 
+                  <div class="col-md-6">
+                     <div class="blog_box">
+                        <div class="blog_img"><img src="{{uri_image}}"></div>
+                        <h4 class="date_text">{{(row.content['#row']._entity.field_date.value)}}</h4>
+                        <h4 class="prep_text">{{(row.content['#row']._entity.field_libelle.value)}}</h4>
+                        <p class="lorem_text">{{(row.content['#row']._entity.field_descrip.value)}}</p>
+                     </div>
+                     <div class="read_btn"><a href="#">{{(row.content['#row']._entity.field_lien.value[0]['title'])}}</a></div>
+                  </div>
+            
+{% endfor %}
+{# </div>
+</div> #}
+   </div>
+            </div>
+         </div>
+      </div>
+
+
